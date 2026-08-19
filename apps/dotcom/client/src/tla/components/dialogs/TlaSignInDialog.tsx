@@ -15,6 +15,7 @@ import { defineMessages, F, useMsg } from '../../utils/i18n'
 import { setRedirectOnSignIn } from '../../utils/redirect'
 import { ExternalLink } from '../ExternalLink/ExternalLink'
 import { TlaCtaButton } from '../TlaCtaButton/TlaCtaButton'
+import { TlaInput } from '../TlaInput/TlaInput'
 import { TlaLogo } from '../TlaLogo/TlaLogo'
 import styles from './auth.module.css'
 
@@ -241,18 +242,18 @@ function TlaEnterEmailStep({
 					<label htmlFor="tla-identifier" className={styles.authLabel}>
 						<F defaultMessage="Email address" />
 					</label>
-					<input
-						id="tla-identifier"
-						name="identifier"
-						type="email"
-						data-testid="tla-identifier-input"
-						value={state.identifier}
-						onChange={(e) => setState((s) => ({ ...s, identifier: e.target.value }))}
-						placeholder={enterEmailAddressMsg}
-						className={styles.authInput}
-						required
-						disabled={state.isSubmitting}
-					/>
+					<TlaInput
+												id="tla-identifier"
+												name="identifier"
+												type="email"
+												data-testid="tla-identifier-input"
+												value={state.identifier}
+												onChange={(e) => setState((s) => ({ ...s, identifier: e.target.value }))}
+												placeholder={enterEmailAddressMsg}
+												className={styles.authInput}
+												required
+												disabled={state.isSubmitting}
+											/>
 					{state.error && <div className={styles.authError}>{state.error}</div>}
 				</div>
 
@@ -446,17 +447,17 @@ function TlaVerificationCodeStep({
 						)
 					})}
 				</div>
-				<input
-					id="tla-verification-code"
-					data-testid="tla-verification-code-input"
-					type="text"
-					inputMode="numeric"
-					autoFocus
-					className={styles.authOtpHiddenInput}
-					value={state.code}
-					onChange={handleCodeChange}
-					onFocus={() => setState((s) => ({ ...s, isCodeFocused: true }))}
-					onBlur={() => setState((s) => ({ ...s, isCodeFocused: false }))}
+				<TlaInput
+										id="tla-verification-code"
+										data-testid="tla-verification-code-input"
+										type="text"
+										inputMode="numeric"
+										autoFocus
+										className={styles.authOtpHiddenInput}
+										value={state.code}
+										onChange={handleCodeChange}
+										onFocus={() => setState((s) => ({ ...s, isCodeFocused: true }))}
+										onBlur={() => setState((s) => ({ ...s, isCodeFocused: false }))}
 					disabled={state.isSubmitting}
 					maxLength={6}
 				/>

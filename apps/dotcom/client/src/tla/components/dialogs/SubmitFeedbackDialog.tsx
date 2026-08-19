@@ -19,6 +19,7 @@ import {
 } from 'tldraw'
 import { F, defineMessages, useIntl } from '../../utils/i18n'
 import { ExternalLink } from '../ExternalLink/ExternalLink'
+import { TlaInput } from '../TlaInput/TlaInput'
 import styles from './dialogs.module.css'
 
 const messages = defineMessages({
@@ -156,14 +157,15 @@ function SignedInSubmitFeedbackDialog({ onClose }: { onClose(): void }) {
 						}}
 					/>
 				</p>
-				<textarea
+				<TlaInput
+					as="textarea"
 					placeholder="Please provide as much detail as possible."
 					defaultValue={getFromLocalStorage(descriptionKey) ?? undefined}
 					onInput={(e) => {
 						setInLocalStorage(descriptionKey, e.currentTarget.value)
 					}}
 					className={styles.feedbackDialogTextArea}
-					ref={rInput}
+					ref={rInput as React.Ref<HTMLInputElement | HTMLTextAreaElement>}
 				/>
 			</TldrawUiDialogBody>
 			<TldrawUiDialogFooter className="tlui-dialog__footer__actions">
